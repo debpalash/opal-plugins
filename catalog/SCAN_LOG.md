@@ -69,6 +69,29 @@ Written by `.github/workflows/catalog-reachability.yml`. A probe runs from a dat
 
 <!-- BEGIN AUTOMATED-SCANS (managed by .github/workflows/catalog-reachability.yml) -->
 
+### 2026-11-29 06:52 UTC
+
+Probed **67** catalog urls from a GitHub runner. `blocked-from-ci`: 12, `confirmed`: 48, `error-500`: 3, `unknown`: 4.
+
+| id | file | was | now |
+|---|---|---|---|
+| `animeonsen` | `api_backed` in `anime-sources.json` | `blocked-from-ci` | `confirmed` |
+| `hdencode` | `release_group_ddl` in `ddl-sources.json` | `blocked-from-ci` | `confirmed` |
+| `mangafire` | `manga` in `reading-sources.json` | `blocked-from-ci` | `confirmed` |
+| `comicbookplus` | `comics` in `reading-sources.json` | `blocked-from-ci` | `confirmed` |
+| `rutracker` | `sources` in `torrent-sources.json` | `confirmed` | `unknown` |
+| `btdigg` | `sources` in `torrent-sources.json` | `unknown` | `confirmed` |
+| `torr9` | `sources` in `torrent-sources.json` | `confirmed` | `error-500` |
+
+Notes:
+
+- `animeonsen` (anime-sources.json): https://animeonsen.xyz redirects to https://www.animeonsen.xyz/ (catalog url left as-is; confirm before editing)
+- `seadex` (anime-sources.json): https://releases.moe redirects to https://seadex.moe/ (catalog url left as-is; confirm before editing)
+- `anidl` (ddl-sources.json): https://new.anidl.org redirects to https://anidl.org/ (catalog url left as-is; confirm before editing)
+- `rutracker` (torrent-sources.json): https://rutracker.org -> HTTP 301 after following redirects (loop or too many hops); recorded `unknown`, not a death certificate -- verify by hand
+- `erai-raws` (torrent-sources.json): kept `community` (community-vouched); CI saw `blocked`
+- `acgnx` (torrent-sources.json): kept `community` (community-vouched); CI saw `blocked`
+
 ### 2026-11-22 06:52 UTC
 
 Probed **67** catalog urls from a GitHub runner. `blocked-from-ci`: 16, `confirmed`: 45, `error-500`: 2, `unknown`: 4.
@@ -226,26 +249,6 @@ Notes:
 
 - `rutracker` (torrent-sources.json): https://rutracker.org redirects to https://rutracker.org/forum/index.php (catalog url left as-is; confirm before editing)
 - `torr9` (torrent-sources.json): https://torr9.net redirects to https://tr4ker.net/ (catalog url left as-is; confirm before editing)
-- `erai-raws` (torrent-sources.json): kept `community` (community-vouched); CI saw `blocked`
-- `acgnx` (torrent-sources.json): kept `community` (community-vouched); CI saw `blocked`
-
-### 2026-10-04 12:53 UTC
-
-Probed **67** catalog urls from a GitHub runner. `blocked-from-ci`: 27, `confirmed`: 35, `error-500`: 2, `unknown`: 3.
-
-| id | file | was | now |
-|---|---|---|---|
-| `lucida` | `stream_rippers` in `music-sources.json` | `confirmed` | `blocked-from-ci` |
-| `weebcentral` | `manga` in `reading-sources.json` | `confirmed` | `blocked-from-ci` |
-| `comicbookplus` | `comics` in `reading-sources.json` | `confirmed` | `blocked-from-ci` |
-| `royalroad` | `lightnovel` in `reading-sources.json` | `confirmed` | `blocked-from-ci` |
-| `novelfire` | `lightnovel` in `reading-sources.json` | `confirmed` | `blocked-from-ci` |
-| `torr9` | `sources` in `torrent-sources.json` | `confirmed` | `error-500` |
-
-Notes:
-
-- `rutracker` (torrent-sources.json): https://rutracker.org redirects to https://rutracker.org/forum/index.php (catalog url left as-is; confirm before editing)
-- `idope` (torrent-sources.json): https://idope.se redirects to https://everythingthatrises.com/ (catalog url left as-is; confirm before editing)
 - `erai-raws` (torrent-sources.json): kept `community` (community-vouched); CI saw `blocked`
 - `acgnx` (torrent-sources.json): kept `community` (community-vouched); CI saw `blocked`
 
